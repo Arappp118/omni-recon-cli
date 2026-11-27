@@ -1,5 +1,16 @@
 # OmniRecon Engine (`v1.0`)
 
+```text
+======================================================================
+ ____   _____  ____    ___   _____  _   _   ____  ____   _____   ____
+| __ ) | ____||  _ \  / _ \ | ____|| \ | | / ___|/ ___| | ____| / ___|
+|  _ \ |  _|  | | | || | | ||  _|  |  \| || |  _ \___ \ |  _|  | |
+| |_) || |___ | |_| || |_| || |___ | |\  || |_| | ___) || |___ | |___
+|____/ |_____||____/  \___/ |_____||_| \_| \____||____/ |_____| \____|
+                 BEDOENGSEC | OMNI-RECON ENGINE v1.0
+======================================================================
+```
+
 Orkestrator CLI berbasis Python untuk mengotomatiskan alur kerja inventaris aset web, pemetaan *attack surface*, dan audit keamanan berizin dalam satu eksekusi linear yang ringkas.
 
 > **Versi Saat Ini:** `v1.0` (sesuai `OMNI-RECON ENGINE v1.0` pada [bedoengsec.py](bedoengsec.py))
