@@ -6,16 +6,16 @@ Dokumen ini adalah ringkasan memori percakapan dan konteks proyek agar AI, peran
 
 ## 1. Identitas & Status Proyek Saat Ini
 * **Nama Proyek:** `OmniRecon Engine`
-* **Versi Aktif:** `v1.0` (tertulis pada `2.py` baris 40: `OMNI-RECON ENGINE v1.0`)
+* **Versi Aktif:** `v1.0` (tertulis pada `bedoengsec.py`: `BEDOENGSEC | OMNI-RECON ENGINE v1.0`)
 * **Lokasi Workspace:** `/media/wh4/6BB1-EF30/TOOLS/PENTES_URL/TOOLS_BEDONGSEC`
-* **File Utama:** `2.py` (101 baris, belum dimodifikasi sejak analisis awal)
-* **Dokumentasi:** `README.md` (baru dibuat, mendokumentasikan arsitektur `v1.0`)
-* **Status Git:** Direktori ini **belum** menjadi repositori Git (belum ada `.git`, `.gitignore`, `LICENSE`, maupun `tests/`).
-* **Peringatan Penting Sebelum Push ke GitHub:** Di dalam workspace terdapat 4 folder hasil eksekusi sebelumnya (`OMNI_RECON_admaka_umrah_ac_id`, `OMNI_RECON_discourse_fornax_sciencecloud_nasa_gov`, `OMNI_RECON_natunakab_go_id`, `OMNI_RECON_tanjungpinangkota_go_id`). Wajib membuat `.gitignore` yang mengecualikan `OMNI_RECON_*/` sebelum melakukan `git add` / `git push`.
+* **File Utama:** `bedoengsec.py` (sebelumnya `2.py`, telah diganti nama menjadi `bedoengsec.py` dan ditambahkan watermark ASCII `BEDOENGSEC`)
+* **Dokumentasi:** `README.md` (mendokumentasikan arsitektur `v1.0`)
+* **Status Git:** Sudah diinisialisasi (`main`), terhubung ke `origin` (`git@github.com:Arappp118/omni-recon-cli.git`), memiliki `.gitignore` yang mengecualikan `OMNI_RECON_*/`.
+* **Peringatan Penting Sebelum Push ke GitHub:** Di dalam workspace terdapat 4 folder hasil eksekusi sebelumnya (`OMNI_RECON_admaka_umrah_ac_id`, `OMNI_RECON_discourse_fornax_sciencecloud_nasa_gov`, `OMNI_RECON_natunakab_go_id`, `OMNI_RECON_tanjungpinangkota_go_id`) yang sudah diabaikan oleh `.gitignore`.
 
 ---
 
-## 2. Ringkasan Teknis `2.py` (`v1.0`)
+## 2. Ringkasan Teknis `bedoengsec.py` (`v1.0`)
 * **Kelas & Metode:**
   * `OmniRecon.__init__(domain)`: Membersihkan `https://`, `http://`, `/`, membuat folder `OMNI_RECON_<domain>`, dan mengatur `self.wordlist = "/usr/share/wordlists/dirb/common.txt"`.
   * `OmniRecon.run_cmd(step_name, command)`: Menjalankan perintah shell via `subprocess.run(command, shell=True, check=True)`.
@@ -32,9 +32,9 @@ Dokumen ini adalah ringkasan memori percakapan dan konteks proyek agar AI, peran
 
 ## 3. Ringkasan Diskusi & Perbandingan Sebelumnya
 1. **Perbandingan dengan `phims403/lazyhunter`:**
-   * `2.py` unggul dari sisi kesederhanaan (1 file, 101 baris) dan sudah menyertakan `ffuf` + `gf sqli`.
+   * `bedoengsec.py` unggul dari sisi kesederhanaan (1 file) dan sudah menyertakan `ffuf` + `gf sqli`.
    * `lazyhunter` memiliki CLI flags (`-t`, `-l`, `-dps`, `-sens`, `-tov`, `-s`), multi-tool subdomain/URL (`assetfinder`, `waybackurls`), `SecretFinder`, pemisahan scan `nuclei`, *log-based resume system*, notifikasi Telegram, serta `setup.sh`.
-2. **Evaluasi Kelemahan Kode `2.py` (Temuan Audit Kode):**
+2. **Evaluasi Kelemahan Kode `bedoengsec.py` (Temuan Audit Kode):**
    * **Command Injection Risk:** Penggunaan `shell=True` dengan input domain yang hanya dibersihkan parsial (`replace`/`strip`).
    * **File Handling:** `open(sqli_file)` di baris 85 tidak memakai blok `with` maupun `encoding="utf-8"`.
    * **Error Handling Tidak Seragam:** `katana` dan `gau` (baris 53-54) tidak melewati `run_cmd` dan tidak memiliki `timeout` atau pengecekan binary (`shutil.which`).
@@ -42,7 +42,7 @@ Dokumen ini adalah ringkasan memori percakapan dan konteks proyek agar AI, peran
 
 ---
 
-## 4. Roadmap Perbaikan & Upgrade yang Disepakati (Belum Diterapkan ke `2.py`)
+## 4. Roadmap Perbaikan & Upgrade yang Disepakati (Belum Diterapkan ke `bedoengsec.py`)
 Jika pada sesi berikutnya pengguna meminta perombakan, update, atau revisi ke versi selanjutnya (misalnya `v1.1` / `v2.0`), fokus perbaikan *software engineering* yang sudah dibahas adalah:
 
 1. **Secure Coding & Validasi:**
@@ -65,4 +65,4 @@ Jika pada sesi berikutnya pengguna meminta perombakan, update, atau revisi ke ve
 
 ## 5. Panduan Singkat untuk AI di Sesi Baru
 * **Bahasa komunikasi utama pengguna:** Bahasa Indonesia.
-* **Hal pertama yang perlu dilakukan saat melanjutkan:** Baca `2.py`, `README.md`, dan `PROJECT_MEMORY.md`, lalu cek `git status` serta isi direktori kerja untuk memverifikasi kondisi terbaru sebelum mengubah file apa pun.
+* **Hal pertama yang perlu dilakukan saat melanjutkan:** Baca `bedoengsec.py`, `README.md`, dan `PROJECT_MEMORY.md`, lalu cek `git status` serta isi direktori kerja untuk memverifikasi kondisi terbaru sebelum mengubah file apa pun.

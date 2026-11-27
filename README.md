@@ -2,7 +2,7 @@
 
 Orkestrator CLI berbasis Python untuk mengotomatiskan alur kerja inventaris aset web, pemetaan *attack surface*, dan audit keamanan berizin dalam satu eksekusi linear yang ringkas.
 
-> **Versi Saat Ini:** `v1.0` (sesuai `OMNI-RECON ENGINE v1.0` pada [2.py](2.py))
+> **Versi Saat Ini:** `v1.0` (sesuai `OMNI-RECON ENGINE v1.0` pada [bedoengsec.py](bedoengsec.py))
 
 ---
 
@@ -34,9 +34,9 @@ flowchart TD
 
 ---
 
-## Logika & Algoritma Program (`2.py`)
+## Logika & Algoritma Program (`bedoengsec.py`)
 
-Inti program berada di dalam kelas `OmniRecon` pada [2.py](2.py) dengan alur logika sebagai berikut:
+Inti program berada di dalam kelas `OmniRecon` pada [bedoengsec.py](bedoengsec.py) dengan alur logika sebagai berikut:
 
 1. **Inisialisasi & Sanitasi Dasar (`__init__`):**
    * Menghapus awalan `https://`, `http://`, dan trailing `/` dari input domain.
@@ -78,7 +78,7 @@ Inti program berada di dalam kelas `OmniRecon` pada [2.py](2.py) dengan alur log
 1. Pastikan seluruh utilitas eksternal di atas sudah terpasang dan dapat dipanggil dari terminal.
 2. Jalankan skrip menggunakan Python:
    ```bash
-   python3 2.py
+   python3 bedoengsec.py
    ```
 3. Masukkan domain target saat diminta oleh *prompt* interaktif (tanpa protokol jika diinginkan, misalnya `example.com`).
 4. Tekan `Ctrl+C` kapan saja untuk menghentikan proses (`KeyboardInterrupt`).

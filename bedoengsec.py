@@ -2,6 +2,23 @@ import os
 import subprocess
 import sys
 
+BANNER = r"""
+======================================================================
+ ____   _____  ____    ___   _____  _   _   ____  ____   _____   ____
+| __ ) | ____||  _ \  / _ \ | ____|| \ | | / ___|/ ___| | ____| / ___|
+|  _ \ |  _|  | | | || | | ||  _|  |  \| || |  _ \___ \ |  _|  | |
+| |_) || |___ | |_| || |_| || |___ | |\  || |_| | ___) || |___ | |___
+|____/ |_____||____/  \___/ |_____||_| \_| \____||____/ |_____| \____|
+                 BEDOENGSEC | OMNI-RECON ENGINE v1.0
+======================================================================
+"""
+
+
+def print_banner():
+    """Menampilkan watermark ASCII BEDOENGSEC saat tools dijalankan."""
+    print(BANNER)
+
+
 class OmniRecon:
     def __init__(self, domain):
         # Membersihkan format domain
@@ -90,6 +107,7 @@ class OmniRecon:
 
 if __name__ == "__main__":
     try:
+        print_banner()
         target_domain = input("Masukkan Domain Target (cth: umrah.ac.id): ")
         if not target_domain:
             print("[!] Domain tidak boleh kosong.")
