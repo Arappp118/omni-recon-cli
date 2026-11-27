@@ -23,6 +23,32 @@ Perangkat lunak ini ditujukan **hanya untuk keperluan edukasi, penelitian keaman
 
 ---
 
+## Fitur Utama (`v1.0`)
+
+Berdasarkan implementasi aktual di [bedoengsec.py](bedoengsec.py), fitur yang tersedia pada versi `v1.0` meliputi:
+
+1. **Banner Watermark & Input Interaktif:** Menampilkan banner ASCII `BEDOENGSEC | OMNI-RECON ENGINE v1.0` saat dijalankan dan menerima input domain target secara interaktif.
+2. **Auto-Setup Pola GF (`setup_gf`):** Memeriksa folder `~/.gf` dan mengunduh pola `Gf-Patterns` secara otomatis jika belum tersedia.
+3. **Subdomain Discovery & HTTP Probing:** Mengumpulkan subdomain lewat `subfinder` (`subdomains.txt`) dan memvalidasi host aktif HTTP/HTTPS lewat `httpx` (`alive.txt`).
+4. **URL Gathering (Aktif & Historis):** Menggabungkan hasil *crawling* aktif `katana` dan arsip historis `gau` ke dalam `raw_urls.txt`.
+5. **Pemeriksaan Direktori/Aset (`ffuf`):** Memeriksa ekstensi umum (`.sql`, `.env`, `.bak`, `.zip`) pada domain utama bila wordlist `/usr/share/wordlists/dirb/common.txt` tersedia (`fuzz_results.txt`).
+6. **Template Vulnerability Scan (`nuclei`) & Filtering Pola (`gf`):** Memindai host aktif menggunakan `nuclei` (`critical`, `high`, `medium` -> `nuclei_findings.txt`) serta menyaring URL unik dengan `gf sqli` (`sqli_targets.txt`) beserta ringkasan hasil akhir di terminal.
+
+---
+
+## Menu & Antarmuka (`v1.0`)
+
+Pada versi `v1.0`, [bedoengsec.py](bedoengsec.py) **belum memiliki menu pilihan mode maupun argumen CLI (`--help`)**. Alur antarmukanya berjalan secara *single-prompt* linear:
+
+| Interaksi / Menu | Keterangan |
+| :--- | :--- |
+| **Tampilan Awal** | Mencetak banner ASCII `BEDOENGSEC \| OMNI-RECON ENGINE v1.0` |
+| **Prompt Input** | `Masukkan Domain Target (cth: umrah.ac.id): ` (wajib diisi; input kosong akan menghentikan program) |
+| **Eksekusi** | Langsung menjalankan seluruh 5 tahap secara otomatis berurutan tanpa sub-menu |
+| **Kontrol Henti** | `Ctrl+C` (`KeyboardInterrupt`) untuk menghentikan proses |
+
+---
+
 ## Alur Kerja (*Flowchart*)
 
 ```mermaid
