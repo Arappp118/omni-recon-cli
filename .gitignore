@@ -1,0 +1,5 @@
+OMNI_RECON_*/
+__pycache__/
+*.pyc
+.venv/
+*.log
